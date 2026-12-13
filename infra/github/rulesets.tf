@@ -1,5 +1,5 @@
 variable "rulesets" {
-  description = "Repository ruleset names and IDs discovered at dispatch time."
+  description = "Repository ruleset names and IDs discovered before planning."
   type        = list(object({ name = string, id = number }))
 }
 
@@ -34,9 +34,9 @@ resource "github_repository_ruleset" "main" {
     non_fast_forward = true
 
     pull_request {
-      required_approving_review_count = 1
-      require_code_owner_review       = true
-      dismiss_stale_reviews_on_push   = true
+      required_approving_review_count = 0
+      require_code_owner_review       = false
+      dismiss_stale_reviews_on_push   = false
     }
 
     required_status_checks {

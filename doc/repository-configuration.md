@@ -1,11 +1,19 @@
 # Manage GitHub repository settings
 
-Run [Repository configuration][workflow] manually from `main`. The
-[repository settings][repository] allow only rebase merging. This keeps
+[CI][ci] checks OpenTofu formatting, initializes the locked provider and
+validates the configuration without administrator credentials on pull
+requests and in the merge queue.
+
+[Repository configuration][workflow] automatically requests an apply when
+a push to `main` changes `infra/github/**`, `etc/ci/repository.sh` or the
+workflow itself. The `repository-admin` environment controls access to the
+administrator token. Manual plans and applies run from `main`.
+
+The [repository settings][repository] allow only rebase merging. This keeps
 individual commit messages and their release trailers on `main`.
 GitHub suggests updating a pull request branch only when required.
-Auto-merge is available on individual pull requests once required reviews
-and checks pass.
+Auto-merge is available on individual pull requests once required checks
+pass.
 GitHub automatically deletes eligible source branches after a pull request merges.
 OpenTofu enables template mode only
 for repositories named exactly `template` and disables it for all other names.
@@ -29,10 +37,10 @@ pull request creation to collaborators. Applying this policy enables pull
 requests if they were disabled. Past contributions alone do not grant access.
 
 The [branch ruleset][ruleset] protects `main` against
-deletion and force pushes, requires one approval, dismisses stale reviews,
-requires code owner review where owners are defined, and requires the
-[Required check][ci]. Confirm that this check runs and a second reviewer
-is available before applying.
+deletion and force pushes. It requires a pull request and the
+[Required check][ci] to pass. A single maintainer can merge their own
+pull requests with zero approvals. Confirm that the check runs before
+applying the ruleset.
 
 ## Manual repository settings
 
@@ -66,49 +74,46 @@ changes. Others can still comment. An organization-wide limit takes
 precedence. Verify this manually because the workflow cannot read or
 enforce it.
 
-## Bootstrap administrator approval
+## Bootstrap for a single maintainer
 
-1. Protect `main` before installing the credential. Require reviewed pull
-   requests and code owner approval, dismiss stale approvals and restrict
-   bypasses. Keep this independent protection in place so deleting the
-   managed ruleset cannot remove the review requirement.
-2. Add the actual administrator team or accounts to `.github/CODEOWNERS`.
-   For example, replace the owner below with a team that has write access.
-   Put these entries after broader patterns.
-
-   ```text
-   /.github/              @your-org/admins
-   /infra/github/         @your-org/admins
-   /etc/ci/repository.sh  @your-org/admins
-   /package.json          @your-org/admins
-   /pnpm-workspace.yaml   @your-org/admins
-   /pnpm-lock.yaml        @your-org/admins
-   ```
-
-3. Create the `repository-admin` environment manually. Allow only the
-   `main` branch and no tags. Require designated admin reviewers, prevent
-   self-review and disable administrator bypass. One listed reviewer can
-   approve. If the repository plan lacks these controls, leave the token
-   unset. Anyone who can change a workflow on the allowed branch could
-   otherwise access the token.
+1. Confirm that only you have write access. Review existing rules for
+   `main` and remove any separate approval or code owner requirements
+   that would block your own pull requests. Keep the pull request and
+   required CI check protections. The [global code owner][owners] is
+   `@Garbee`. Code owner approval remains optional.
+2. Under **Settings → Environments**, create `repository-admin`. Select
+   **Selected branches and tags**, add only the branch `main` and allow
+   no tags. Disable administrator bypass. If you cannot restrict the
+   environment to `main`, leave the token unset.
+3. For a manual checkpoint, select yourself under **Required reviewers**
+   and leave **Prevent self-review** unchecked. For unattended applies,
+   leave **Required reviewers** off. In that mode, any workflow on
+   `main` can request the environment and use its token without further
+   approval. Review workflow, script and dependency changes before merging.
 4. Create an expiring fine-grained PAT scoped to this repository with
    Administration read/write and Contents read. Store it only as the
    environment secret `REPOSITORY_ADMIN_TOKEN`. Administration write
    grants broad access, including the ability to change protections.
-   Review the entire dispatched commit before releasing the credential.
 
 ## Review and apply
 
-Dispatch `plan` first. Check the commit, target repository and proposed
-changes. Reserve the name `repository-admin-main` for this configuration.
+Review the commit and target repository before merging. If you enabled
+environment review, approve your own deployment from the workflow run.
+Reserve the name `repository-admin-main` for this configuration.
 An existing repository ruleset with that name will be adopted in full,
 including changes to its bypass list. Other rulesets remain independent.
 
-Dispatch `apply` at the same commit and have another administrator approve.
-Approval releases the token before planning. The apply run generates and
-uses a fresh saved plan, so live changes since the preview can affect the
-result. The [script][script] checks the head of `main` again before applying.
-Run `plan` again to verify that only imports remain.
+For a live preview before the first apply, enable environment review
+before merging. Reject the waiting automatic run so the serialized
+`plan` can run. Manually dispatch `plan` on `main`, review the result,
+then dispatch `apply`. Approve each run to let it access the token.
+
+Each apply generates and uses
+a fresh saved plan, so live changes since a preview can affect the result.
+The [script][script] checks the head of `main` again before applying.
+If `main` has moved, review the new commit and manually dispatch `apply`
+unless a newer automatic run covers it. Run `plan` again to verify that
+only imports remain.
 
 Each job starts on a fresh hosted runner. OpenTofu imports the repository
 and uses the live ruleset ID only when the named ruleset exists. A manual
@@ -126,9 +131,7 @@ commands from the repository root.
 
 ```sh
 pnpm install --frozen-lockfile --ignore-scripts
-pnpm exec tofu -chdir=infra/github fmt -check
-pnpm exec tofu -chdir=infra/github init -input=false -lockfile=readonly
-pnpm exec tofu -chdir=infra/github validate
+pnpm run check:repository
 ```
 
 When upgrading OpenTofu, update the pinned CLI version in `package.json`
@@ -141,3 +144,4 @@ the GitHub provider separately in `infra/github/.terraform.lock.hcl`.
 [ruleset]: ../infra/github/rulesets.tf
 [ci]: ../.github/workflows/ci.yml
 [script]: ../etc/ci/repository.sh
+[owners]: ../.github/CODEOWNERS

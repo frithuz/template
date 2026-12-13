@@ -44,6 +44,8 @@ jobs:
               BASE: ${{ inputs.base }}
               HEAD_SHA: ${{ inputs.head }}
             run: pnpm run check:commits "${BASE:?}" "${HEAD_SHA:?}"
+          - name: Validate GitHub repository configuration
+            run: pnpm run check:repository
           - name: Run repository checks
             run: pnpm run check
       - name: Select affected packages and consumers

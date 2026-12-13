@@ -21,6 +21,7 @@
     "check": "pnpm run check:shell && pnpm run test:shell && pnpm run zizmor",
     "check:commits": "bash etc/ci/commits.sh",
     "check:history": "betterleaks git --redact --log-opts=--all",
+    "check:repository": "tofu -chdir=infra/github fmt -check && tofu -chdir=infra/github init -input=false -lockfile=readonly && tofu -chdir=infra/github validate",
     "check:security": "pnpm run check:history && pnpm run zizmor && pnpm audit",
     "check:shell": "shellcheck etc/*/*.sh test/*.bats && shfmt -i 4 -d etc test",
     "ci:affected": "bash etc/ci/affected.sh",
