@@ -199,7 +199,7 @@ importers:
         version: gh-release:betterleaks/betterleaks@1.10.1
       gh:
         specifier: gh-release:cli/cli@^2.106.1
-        version: gh-release:cli/cli@2.106.1
+        version: gh-release:cli/cli@2.107.0
       gh-actions-lock:
         specifier: gh-release:github/gh-actions-lock@^0.5.1
         version: gh-release:github/gh-actions-lock@0.5.1
@@ -507,7 +507,7 @@ packages:
     version: 0.3.0
     hasBin: true
 
-  gh@gh-release:cli/cli@2.106.1:
+  gh@gh-release:cli/cli@2.107.0:
     resolution:
       type: variations
       variants:
@@ -515,9 +515,9 @@ packages:
             archive: tarball
             bin:
               gh: bin/gh
-            integrity: sha256-G7qxpwBsiC3PtynqSN1ZKViwpoGzjaJmkgGPlBlVJm0=
+            integrity: sha256-P/V+4dMjz4zLg2+PpOWblJCuwOv1lkeOkPLd15a7snA=
             type: binary
-            url: https://github.com/cli/cli/releases/download/v2.106.1/gh_2.106.1_linux_amd64.tar.gz
+            url: https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_linux_amd64.tar.gz
           targets:
             - cpu: x64
               os: linux
@@ -528,9 +528,9 @@ packages:
             archive: tarball
             bin:
               gh: bin/gh
-            integrity: sha256-tmEBLLAH5bsn3clZRsGkKA0mb5OvDJnK52I7dIC3ICQ=
+            integrity: sha256-KqSQcbXMRmWubzr31RP4dPqaZI2vCqQQfwYwRE/7yh8=
             type: binary
-            url: https://github.com/cli/cli/releases/download/v2.106.1/gh_2.106.1_linux_arm64.tar.gz
+            url: https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_linux_arm64.tar.gz
           targets:
             - cpu: arm64
               os: linux
@@ -540,20 +540,20 @@ packages:
         - resolution:
             archive: zip
             bin:
-              gh: gh_2.106.1_macOS_amd64/bin/gh
-            integrity: sha256-WOkSDVpicY1en0Z0eOWBd/4npXZMQhGBdCvNENlhpbo=
+              gh: gh_2.107.0_macOS_amd64/bin/gh
+            integrity: sha256-/a64vHXir5TvW+tXcjyddSHlRgcEed/6Nw+Y3pXwBr4=
             type: binary
-            url: https://github.com/cli/cli/releases/download/v2.106.1/gh_2.106.1_macOS_amd64.zip
+            url: https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_macOS_amd64.zip
           targets:
             - cpu: x64
               os: darwin
         - resolution:
             archive: zip
             bin:
-              gh: gh_2.106.1_macOS_arm64/bin/gh
-            integrity: sha256-Yp6LbqPQ6RUJHmXvZHdRXIOYheunwYg4Pch3NwLHRtE=
+              gh: gh_2.107.0_macOS_arm64/bin/gh
+            integrity: sha256-keFD/CHfd+wxMLfmhxH3EHXdaq4zApbyX8iBmi9XT74=
             type: binary
-            url: https://github.com/cli/cli/releases/download/v2.106.1/gh_2.106.1_macOS_arm64.zip
+            url: https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_macOS_arm64.zip
           targets:
             - cpu: arm64
               os: darwin
@@ -561,9 +561,9 @@ packages:
             archive: zip
             bin:
               gh: bin/gh.exe
-            integrity: sha256-E6f/sK7o0KFypnSZFt1te2tQE9TDsI7wUzxr52n2FCU=
+            integrity: sha256-w2FGiPMxdBUVB8aV/s3PbLZkVRBqbGvNdl1rHvccITU=
             type: binary
-            url: https://github.com/cli/cli/releases/download/v2.106.1/gh_2.106.1_windows_amd64.zip
+            url: https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_windows_amd64.zip
           targets:
             - cpu: x64
               os: win32
@@ -571,13 +571,13 @@ packages:
             archive: zip
             bin:
               gh: bin/gh.exe
-            integrity: sha256-tSeHxB/pSgs4szxwPiQhT8dLBRgfn2TTxijnIOaGc5Y=
+            integrity: sha256-HF6ya7CDrEg4cRcN/u+1NYA7aaMnu+vumwuqDKg7OiA=
             type: binary
-            url: https://github.com/cli/cli/releases/download/v2.106.1/gh_2.106.1_windows_arm64.zip
+            url: https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_windows_arm64.zip
           targets:
             - cpu: arm64
               os: win32
-    version: 2.106.1
+    version: 2.107.0
     hasBin: true
 
   git-cliff@gh-release:orhun/git-cliff@2.14.2:
@@ -986,7 +986,7 @@ snapshots:
 
   gh-stack@gh-release:github/gh-stack@0.3.0: {}
 
-  gh@gh-release:cli/cli@2.106.1: {}
+  gh@gh-release:cli/cli@2.107.0: {}
 
   git-cliff@gh-release:orhun/git-cliff@2.14.2: {}
 
