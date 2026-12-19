@@ -13,4 +13,4 @@ while IFS= read -r commit; do
 done <<<"$commits"
 
 git diff --check "$base...$head"
-betterleaks git --redact --log-opts="$range"
+betterleaks git --redact --revision="$range"

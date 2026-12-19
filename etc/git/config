@@ -14,7 +14,9 @@
 
 [hook "betterleaks"]
 	event = pre-commit
-	command = pnpm exec betterleaks git --pre-commit --staged
+	# Betterleaks reads a patch instead of running Git. The flags keep
+	# configured diff helpers, color and prefixes out of that patch.
+	command = bash -o pipefail -c 'git diff --cached --no-ext-diff --no-textconv --no-color --src-prefix=a/ --dst-prefix=b/ | pnpm exec betterleaks stdin --git-diff --redact'
 
 [hook "whitespace"]
 	event = pre-commit

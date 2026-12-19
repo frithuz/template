@@ -195,8 +195,8 @@ importers:
         specifier: ^1.13.0
         version: 1.13.0
       betterleaks:
-        specifier: gh-release:betterleaks/betterleaks@^1.10.1
-        version: gh-release:betterleaks/betterleaks@1.10.1
+        specifier: gh-release:betterleaks/betterleaks@^2.0.3
+        version: gh-release:betterleaks/betterleaks@2.0.3
       gh:
         specifier: gh-release:cli/cli@^2.106.1
         version: gh-release:cli/cli@2.107.0
@@ -288,7 +288,7 @@ packages:
     resolution: {integrity: sha512-giSYKGTOcPZyJDbfbTtzAedLcNWdjCLbXYU3/MwPnjyvDXzu6Dgw8d2M+8jHhZXSmsCMSQqCp+YBsJ603UO4vQ==}
     hasBin: true
 
-  betterleaks@gh-release:betterleaks/betterleaks@1.10.1:
+  betterleaks@gh-release:betterleaks/betterleaks@2.0.3:
     resolution:
       type: variations
       variants:
@@ -296,9 +296,9 @@ packages:
             archive: tarball
             bin:
               betterleaks: betterleaks
-            integrity: sha256-wXS0LXqmDK9YwMPlVcDkvtAf5rDZmkErznd7WvTOkT4=
+            integrity: sha256-CDAJBdnFJqGXEneboFCEpzTtn9zGM9pyqOxKcIproqw=
             type: binary
-            url: https://github.com/betterleaks/betterleaks/releases/download/v1.10.1/betterleaks_1.10.1_linux_x64.tar.gz
+            url: https://github.com/betterleaks/betterleaks/releases/download/v2.0.3/betterleaks_2.0.3_linux_x64.tar.gz
           targets:
             - cpu: x64
               os: linux
@@ -309,9 +309,9 @@ packages:
             archive: tarball
             bin:
               betterleaks: betterleaks
-            integrity: sha256-YqYxmfn2GmteWm9Y8EhJPbIPvIx3ABT02QOk2XiG4b8=
+            integrity: sha256-h5BmPtV1U/VqqLdQdzx0X8kApb+IBVoiQxf+o38JaSc=
             type: binary
-            url: https://github.com/betterleaks/betterleaks/releases/download/v1.10.1/betterleaks_1.10.1_linux_arm64.tar.gz
+            url: https://github.com/betterleaks/betterleaks/releases/download/v2.0.3/betterleaks_2.0.3_linux_arm64.tar.gz
           targets:
             - cpu: arm64
               os: linux
@@ -322,9 +322,9 @@ packages:
             archive: tarball
             bin:
               betterleaks: betterleaks
-            integrity: sha256-GuLjiF0WGRjYrS6RHiBec/DZ/7pSyFs4EmWGxS01XvQ=
+            integrity: sha256-Om3YsszvDWr+21z/oytfza/Rndokn032pzZqs/PDZKQ=
             type: binary
-            url: https://github.com/betterleaks/betterleaks/releases/download/v1.10.1/betterleaks_1.10.1_darwin_x64.tar.gz
+            url: https://github.com/betterleaks/betterleaks/releases/download/v2.0.3/betterleaks_2.0.3_darwin_x64.tar.gz
           targets:
             - cpu: x64
               os: darwin
@@ -332,9 +332,9 @@ packages:
             archive: tarball
             bin:
               betterleaks: betterleaks
-            integrity: sha256-ypHrOwBvFUeEEfI1teJxL7Fc6nT2cB663CNk7+CvFAM=
+            integrity: sha256-ZrTuVwrrCoGDUDyJ85xfYZpSZ1bdwHzq9n55A3VLf84=
             type: binary
-            url: https://github.com/betterleaks/betterleaks/releases/download/v1.10.1/betterleaks_1.10.1_darwin_arm64.tar.gz
+            url: https://github.com/betterleaks/betterleaks/releases/download/v2.0.3/betterleaks_2.0.3_darwin_arm64.tar.gz
           targets:
             - cpu: arm64
               os: darwin
@@ -342,9 +342,9 @@ packages:
             archive: zip
             bin:
               betterleaks: betterleaks.exe
-            integrity: sha256-U9SzdjWpmZkvuOHXn4IVJ5MVy7O0E5MUKJtpQH55FD0=
+            integrity: sha256-FqVIGc+hceQvcf8oFK6IxL1tKXYbU9LGKw0LUPBZsvY=
             type: binary
-            url: https://github.com/betterleaks/betterleaks/releases/download/v1.10.1/betterleaks_1.10.1_windows_x64.zip
+            url: https://github.com/betterleaks/betterleaks/releases/download/v2.0.3/betterleaks_2.0.3_windows_x64.zip
           targets:
             - cpu: x64
               os: win32
@@ -352,13 +352,13 @@ packages:
             archive: zip
             bin:
               betterleaks: betterleaks.exe
-            integrity: sha256-+T0m38e5Oflnx04/kItE+uwbHLb/spx1wKHX5xOrj3A=
+            integrity: sha256-xTWFuoLrz24EoC6eD6ebl0IDjI1k0ESWWcKrNVmqlb4=
             type: binary
-            url: https://github.com/betterleaks/betterleaks/releases/download/v1.10.1/betterleaks_1.10.1_windows_arm64.zip
+            url: https://github.com/betterleaks/betterleaks/releases/download/v2.0.3/betterleaks_2.0.3_windows_arm64.zip
           targets:
             - cpu: arm64
               os: win32
-    version: 1.10.1
+    version: 2.0.3
     hasBin: true
 
   gh-actions-lock@gh-release:github/gh-actions-lock@0.5.1:
@@ -980,7 +980,7 @@ snapshots:
 
   bats@1.13.0: {}
 
-  betterleaks@gh-release:betterleaks/betterleaks@1.10.1: {}
+  betterleaks@gh-release:betterleaks/betterleaks@2.0.3: {}
 
   gh-actions-lock@gh-release:github/gh-actions-lock@0.5.1: {}
 
